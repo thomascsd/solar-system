@@ -3,29 +3,64 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>互動式太陽系</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>互動式 3D 太陽系 | Interactive 3D Solar System</title>
   </head>
   <body>
-    <div id="controls">
-      <button id="pause-btn">Pause</button>
-    </div>
+    <div id="canvas-container"></div>
+    <div id="labels-layer" class="hidden" aria-hidden="true"></div>
+    <div id="planet-tooltip" class="hidden" role="status" aria-live="polite"></div>
 
-    <div id="solar-system">
-      <div id="sun"></div>
-    </div>
+    <header id="hud-top-left">
+      <div class="brand-badge">
+        <span class="brand-orb"></span>
+        <span class="brand-title">太陽系 3D</span>
+        <span class="brand-subtitle">SOLAR SYSTEM</span>
+      </div>
 
-    <div id="info-panel" class="hidden">
-      <button id="close-btn">&times;</button>
-      <div class="panel-content">
+      <div class="control-bar" role="toolbar" aria-label="模擬控制列">
+        <button id="pause-btn" type="button" class="ctrl-btn">Pause</button>
+        <span class="ctrl-divider"></span>
+        <div class="speed-group" aria-label="公轉速度倍率">
+          <button type="button" class="ctrl-btn speed-btn" data-speed="0.25">0.25x</button>
+          <button type="button" class="ctrl-btn speed-btn active" data-speed="1">1x</button>
+          <button type="button" class="ctrl-btn speed-btn" data-speed="2">2x</button>
+          <button type="button" class="ctrl-btn speed-btn" data-speed="5">5x</button>
+        </div>
+        <span class="ctrl-divider"></span>
+        <button id="toggle-orbits-btn" type="button" class="ctrl-btn active">軌道</button>
+        <button id="toggle-labels-btn" type="button" class="ctrl-btn">標籤</button>
+        <button id="reset-view-btn" type="button" class="ctrl-btn">返回全景</button>
+      </div>
+    </header>
+
+    <nav id="planet-dock" aria-label="天體快速導覽"></nav>
+
+    <aside id="info-panel" class="hidden" aria-hidden="true" aria-label="天體詳細資訊">
+      <div class="panel-header">
+        <button id="close-btn" type="button" aria-label="Close">&times;</button>
+        <div id="planet-category" class="category-pill"></div>
         <h2 id="planet-name"></h2>
         <h3 id="planet-name-en"></h3>
-        <hr />
+      </div>
+
+      <div class="panel-scroll">
+        <div id="planet-stats" class="stats-grid"></div>
+
+        <h4 class="section-heading">天體簡介 · Overview</h4>
         <p id="planet-info"></p>
         <p id="planet-info-en" class="text-en"></p>
-      </div>
-    </div>
 
-    <script src="script.js"></script>
+        <h4 class="section-heading">探索亮點 · Highlights</h4>
+        <ul id="planet-highlights" class="highlights-list"></ul>
+      </div>
+
+      <div class="panel-footer">
+        <button id="panel-overview-btn" type="button" class="overview-action-btn">
+          返回太陽系全景 / Back to Overview
+        </button>
+      </div>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
