@@ -1,4 +1,3 @@
-import * as THREE from 'three';
 import './styles/main.css';
 import { createScene } from './scene/createScene.js';
 import { createStarfield } from './scene/createStarfield.js';
@@ -89,11 +88,12 @@ hud.setSpeed(speedMultiplier);
 hud.setOrbitsVisible(orbitsVisible);
 hud.setLabelsVisible(labelsVisible);
 
-const clock = new THREE.Clock();
+let lastTime = performance.now();
 
-function animate() {
+function animate(now) {
   requestAnimationFrame(animate);
-  const delta = Math.min(clock.getDelta(), 0.1);
+  const delta = Math.max(0, Math.min((now - lastTime) / 1000, 0.1));
+  lastTime = now;
 
   starfield.update(delta);
   solarSystem.update(delta, speedMultiplier, isPaused);
@@ -110,4 +110,4 @@ function animate() {
   renderer.render(scene, camera);
 }
 
-animate();
+requestAnimationFrame(animate);
